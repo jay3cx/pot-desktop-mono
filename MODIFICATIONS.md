@@ -116,6 +116,10 @@ strict-peer-dependencies=false
 enable-pre-post-scripts=true
 ```
 
+### `src-tauri/Info.plist`（新增）
+
+声明 `<key>LSUIElement</key><true/>`，由 Tauri 打包时合并到 macOS 应用的 `Info.plist`，让 LaunchServices 启动时即将其识别为菜单栏代理应用，避免仅靠运行期 `set_activation_policy(Accessory)` 降级失败而残留在程序坞。
+
 ### `src-tauri/tauri.macos.conf.json`
 
 **本项目未包含 `signingIdentity`**。若需本地签名，自行添加：
